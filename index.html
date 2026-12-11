@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calculadora Matemática</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0f172a;
+            color: #f1f5f9;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .icone {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #6366f1, #9333ea);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 18px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 28px;
+            border-radius: 18px;
+            border: 1px solid #334155;
+            margin-bottom: 20px;
+        }
+
+        .titulo-card {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 13px;
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 9px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        select:focus, input:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .grupo {
+            margin-bottom: 18px;
+        }
+
+        .formula {
+            background: #312e81;
+            border: 1px solid #4f46e5;
+            padding: 17px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #c7d2fe;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .campos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .botao {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #6366f1, #9333ea);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 8px;
+        }
+
+        .botao:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .resultado {
+            display: none;
+            animation: aparecer 0.4s ease;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .resultado .formula {
+            background: #0f2930;
+            border-color: #0d9488;
+            color: #5eead4;
+            font-size: 17px;
+            overflow-wrap: anywhere;
+        }
+
+        .valor-final {
+            text-align: center;
+            padding: 25px;
+            background: #0f2930;
+            border: 1px solid #0d9488;
+            border-radius: 12px;
+            margin-top: 18px;
+        }
+
+        .valor-final p {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .valor-final h2 {
+            color: #5eead4;
+            font-size: 32px;
+        }
+
+        .detalhes {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .aviso {
+            display: none;
+            color: #fca5a5;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 25px 14px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="icone">∑</div>
+
+        <h1>Calculadora Matemática</h1>
+
+        <p>Calcula a taxa de variação instantânea de uma função.</p>
+    </header>
+
+    <div class="card">
+
+        <h3 class="titulo-card">01 — Escolher função</h3>
+
+        <div class="grupo">
+
+            <label for="grau">Grau da função</label>
+
+            <select id="grau" onchange="alterarFuncao()">
+                <option value="2">Função do 2.º grau</option>
+                <option value="3">Função do 3.º grau</option>
+            </select>
+
+        </div>
+
+        <div class="formula" id="formula">
+            f(x) = ax² + bx + c
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3 class="titulo-card">02 — Introduzir valores</h3>
+
+        <div class="campos">
+
+            <div class="grupo">
+                <label for="a">Valor de a</label>
+                <input type="number" id="a" step="any" placeholder="Ex: 2">
+            </div>
+
+            <div class="grupo">
+                <label for="b">Valor de b</label>
+                <input type="number" id="b" step="any" placeholder="Ex: 3">
+            </div>
+
+            <div class="grupo">
+                <label for="c">Valor de c</label>
+                <input type="number" id="c" step="any" placeholder="Ex: 4">
+            </div>
+
+            <div class="grupo" id="campoD" style="display:none;">
+                <label for="d">Valor de d</label>
+                <input type="number" id="d" step="any" placeholder="Ex: 5">
+            </div>
+
+        </div>
+
+        <div class="grupo">
+            <label for="x0">Ponto x₀</label>
+            <input type="number" id="x0" step="any" placeholder="Ex: 2">
+        </div>
+
+        <p class="aviso" id="aviso">
+            Preenche todos os campos antes de calcular.
+        </p>
+
+        <button class="botao" onclick="calcular()">
+            Calcular taxa de variação →
+        </button>
+
+    </div>
+
+    <div class="card resultado" id="resultado">
+
+        <h3 class="titulo-card">03 — Resultado</h3>
+
+        <div class="detalhes">
+
+            <p><strong>Função:</strong></p>
+            <div class="formula" id="expressao"></div>
+
+            <p><strong>Derivada:</strong></p>
+            <div class="formula" id="derivada"></div>
+
+            <p><strong>Substituição:</strong></p>
+            <div class="formula" id="substituicao"></div>
+
+        </div>
+
+        <div class="valor-final">
+
+            <p>Taxa de variação instantânea</p>
+
+            <h2 id="valor"></h2>
+
+        </div>
+
+    </div>
+
+    <footer>
+        Projeto de Matemática | Taxa de Variação Instantânea
+    </footer>
+
+</div>
+
+<script>
+
+function limpar() {
+
+    document.getElementById("a").value = "";
+    document.getElementById("b").value = "";
+    document.getElementById("c").value = "";
+    document.getElementById("d").value = "";
+    document.getElementById("x0").value = "";
+
+    document.getElementById("resultado").style.display = "none";
+
+    document.getElementById("aviso").style.display = "none";
+
+}
+
+function alterarFuncao() {
+
+    let grau = document.getElementById("grau").value;
+
+    limpar();
+
+    if (grau == "2") {
+
+        document.getElementById("formula").innerHTML =
+            "f(x) = ax² + bx + c";
+
+        document.getElementById("campoD").style.display = "none";
+
+    } else {
+
+        document.getElementById("formula").innerHTML =
+            "f(x) = ax³ + bx² + cx + d";
+
+        document.getElementById("campoD").style.display = "block";
+
+    }
+
+}
+
+function calcular() {
+
+    let grau = document.getElementById("grau").value;
+
+    let a = parseFloat(document.getElementById("a").value);
+    let b = parseFloat(document.getElementById("b").value);
+    let c = parseFloat(document.getElementById("c").value);
+    let x0 = parseFloat(document.getElementById("x0").value);
+
+    let d = 0;
+
+    if (grau == "3") {
+        d = parseFloat(document.getElementById("d").value);
+    }
+
+    if (
+        isNaN(a) || isNaN(b) ||
+        isNaN(c) || isNaN(x0) ||
+        (grau == "3" && isNaN(d))
+    ) {
+
+        document.getElementById("aviso").style.display = "block";
+        document.getElementById("resultado").style.display = "none";
+
+        return;
+    }
+
+    document.getElementById("aviso").style.display = "none";
+
+    let resultado;
+    let expressao;
+    let derivada;
+    let substituicao;
+
+    if (grau == "2") {
+
+        expressao =
+            "f(x) = " + a + "x² + " + b + "x + " + c;
+
+        derivada =
+            "f'(x) = " + (2 * a) + "x + " + b;
+
+        resultado = 2 * a * x0 + b;
+
+        substituicao =
+            "f'(" + x0 + ") = 2 × " + a +
+            " × " + x0 + " + " + b;
+
+    } else {
+
+        expressao =
+            "f(x) = " + a + "x³ + " + b +
+            "x² + " + c + "x + " + d;
+
+        derivada =
+            "f'(x) = " + (3 * a) + "x² + " +
+            (2 * b) + "x + " + c;
+
+        resultado =
+            3 * a * x0 * x0 + 2 * b * x0 + c;
+
+        substituicao =
+            "f'(" + x0 + ") = 3 × " + a +
+            " × " + x0 + "² + 2 × " +
+            b + " × " + x0 + " + " + c;
+
+    }
+
+    document.getElementById("expressao").textContent = expressao;
+
+    document.getElementById("derivada").textContent = derivada;
+
+    document.getElementById("substituicao").textContent = substituicao;
+
+    document.getElementById("valor").textContent =
+        Number(resultado.toPrecision(12)).toString();
+
+    document.getElementById("resultado").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
